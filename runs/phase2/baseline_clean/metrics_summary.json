@@ -1,0 +1,87 @@
+{
+  "checkpoint": "runs/safewatch/train/weights/best.pt",
+  "data_yaml": "datasets/safewatch_clean/data.yaml",
+  "device": "cpu",
+  "imgsz": 640,
+  "batch": 16,
+  "overall": {
+    "mAP50": 0.3465622739434364,
+    "mAP50-95": 0.1302772338785003,
+    "precision_mean": 0.3967605680482172,
+    "recall_mean": 0.38241936515309094,
+    "f1_mean": 0.3894579875348239
+  },
+  "per_class": {
+    "fire": {
+      "class_id_in_data_yaml": 0,
+      "precision": 0.7863055480300201,
+      "recall": 0.8070519098922625,
+      "f1": 0.7965436641263591,
+      "mAP50": 0.7396268048445244,
+      "mAP50-95": 0.3010644099669849
+    },
+    "smoke": {
+      "class_id_in_data_yaml": 1,
+      "precision": 0.40397615611463156,
+      "recall": 0.3402061855670103,
+      "f1": 0.369358903723885,
+      "mAP50": 0.3000600169857849,
+      "mAP50-95": 0.08976729166851596
+    },
+    "zone_intrusion": {
+      "class_id_in_data_yaml": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "person_fall": {
+      "class_id_in_data_yaml": 3,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_helmet": {
+      "class_id_in_data_yaml": 4,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_vest": {
+      "class_id_in_data_yaml": 5,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_gloves": {
+      "class_id_in_data_yaml": 6,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_goggles": {
+      "class_id_in_data_yaml": 7,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    }
+  },
+  "speed_ms_per_image": {
+    "preprocess": 3.114791672812686,
+    "inference": 562.917602652912,
+    "loss": 0.0003997052348737966,
+    "postprocess": 1.0596156226974571
+  },
+  "model_names_full_8class": {
+    "0": "fire",
+    "1": "smoke",
+    "2": "zone_intrusion",
+    "3": "person_fall",
+    "4": "no_helmet",
+    "5": "no_vest",
+    "6": "no_gloves",
+    "7": "no_goggles"
+  },
+  "data_yaml_names": {
+    "0": "fire",
+    "1": "smoke",
+    "2": "zone_intrusion",
+    "3": "person_fall",
+    "4": "no_helmet",
+    "5": "no_vest",
+    "6": "no_gloves",
+    "7": "no_goggles"
+  },
+  "known_caveat": "model.names id 2 = 'zone_intrusion' (the checkpoint's own trained head), but data.yaml id 2 = 'no_helmet'. ids 0 (fire) and 1 (smoke) are correctly aligned between the checkpoint and this data.yaml; id 2 is NOT -- any 'no_helmet' result below is scoring the checkpoint's zone_intrusion output head against no_helmet ground truth and should be treated as invalid, not as a real no_helmet score."
+}

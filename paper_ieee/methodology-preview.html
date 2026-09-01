@@ -1,0 +1,417 @@
+<title>Labels Before Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+  :root{
+    --paper:#F5F7F9;
+    --card:#FFFFFF;
+    --ink:#151A21;
+    --muted:#5A636F;
+    --faint:#8A929D;
+    --rule:#DCE1E7;
+    --rule-strong:#C2CAD3;
+    --accent:#1F4E79;
+    --accent-soft:#E8EFF6;
+    --flag:#94380F;
+    --flag-soft:#F7EAE3;
+    --ok:#2C5F4A;
+    --ok-soft:#E5EEEA;
+
+    --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+    --measure:66ch;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#101318;
+      --card:#161B22;
+      --ink:#E4E8ED;
+      --muted:#9BA4B0;
+      --faint:#727B87;
+      --rule:#252C35;
+      --rule-strong:#333C47;
+      --accent:#82B3E2;
+      --accent-soft:#182734;
+      --flag:#E08B62;
+      --flag-soft:#2E1F17;
+      --ok:#7FC0A4;
+      --ok-soft:#17251F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#101318;
+    --card:#161B22;
+    --ink:#E4E8ED;
+    --muted:#9BA4B0;
+    --faint:#727B87;
+    --rule:#252C35;
+    --rule-strong:#333C47;
+    --accent:#82B3E2;
+    --accent-soft:#182734;
+    --flag:#E08B62;
+    --flag-soft:#2E1F17;
+    --ok:#7FC0A4;
+    --ok-soft:#17251F;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px 96px}
+
+  /* ---------- masthead ---------- */
+  header.mast{padding:64px 0 34px;border-bottom:2px solid var(--ink)}
+  .eyebrow{
+    font-family:var(--sans);font-size:11px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .eyebrow .dot{width:4px;height:4px;border-radius:50%;background:var(--rule-strong)}
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,44px);
+    line-height:1.15;letter-spacing:-.015em;margin:0;text-wrap:balance;
+  }
+  .sub{
+    font-family:var(--sans);color:var(--muted);font-size:15px;
+    margin:16px 0 0;max-width:60ch;
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:28px;
+    border-top:1px solid var(--rule);padding-top:16px;
+  }
+  .meta div{padding-right:28px;margin-right:28px;border-right:1px solid var(--rule)}
+  .meta div:last-child{border-right:0;margin-right:0;padding-right:0}
+  .meta dt{
+    font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--faint);margin:0 0 4px;
+  }
+  .meta dd{margin:0;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+
+  /* ---------- stage banner ---------- */
+  .stage{
+    margin:30px 0 8px;padding:18px 20px;background:var(--accent-soft);
+    border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+  }
+  .stage p{margin:0;font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink)}
+  .stage p + p{margin-top:9px}
+  .stage b{font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{
+    font-family:var(--mono);font-size:12px;font-weight:500;color:var(--accent);
+    border:1px solid var(--rule-strong);border-radius:3px;padding:2px 7px;flex:none;
+  }
+  h2{
+    font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.05em;
+    text-transform:uppercase;margin:0;color:var(--ink);
+  }
+  h3{
+    font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:-.005em;
+    margin:0 0 14px;color:var(--ink);text-wrap:balance;
+  }
+  p{margin:0 0 17px;max-width:var(--measure)}
+  .lede{max-width:var(--measure)}
+
+  code,.m{font-family:var(--mono);font-size:.88em}
+  code{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:.08em .34em}
+  var{font-family:var(--serif);font-style:italic}
+  sub{font-size:.72em;line-height:0}
+
+  /* ---------- equations ---------- */
+  .eq{
+    display:flex;align-items:center;gap:18px;margin:26px 0;
+    padding:16px 20px;background:var(--card);border:1px solid var(--rule);border-radius:5px;
+    overflow-x:auto;
+  }
+  .eq .body{flex:1;font-family:var(--serif);font-size:17px;white-space:nowrap}
+  .eq .tag{font-family:var(--mono);font-size:12px;color:var(--faint);flex:none}
+  .eq.flagged{border-color:var(--flag);background:var(--flag-soft)}
+
+  /* ---------- tables ---------- */
+  figure{margin:30px 0}
+  .scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:5px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:13.5px}
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+  thead th{
+    font-size:10px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--faint);background:var(--paper);
+  }
+  tbody tr:last-child td{border-bottom:0}
+  td.mono,th.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .verdict{font-weight:600;font-size:12px}
+  .verdict.bad{color:var(--flag)}
+  .verdict.good{color:var(--ok)}
+  figcaption{
+    font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--muted);
+    margin-top:10px;max-width:var(--measure);
+  }
+  figcaption b{color:var(--ink);font-weight:600}
+
+  /* ---------- algorithm ---------- */
+  .algo{border:1px solid var(--rule-strong);border-radius:5px;background:var(--card);overflow:hidden}
+  .algo .hd{
+    padding:11px 16px;border-bottom:1px solid var(--rule-strong);
+    font-family:var(--sans);font-size:12px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+  }
+  .algo ol{margin:0;padding:14px 16px 16px 52px;font-family:var(--mono);font-size:13px;line-height:1.85}
+  .algo li::marker{color:var(--faint);font-size:11px}
+  .algo .kw{color:var(--accent);font-weight:600}
+  .algo .cm{color:var(--faint);font-style:normal}
+  .algo li.hi{background:var(--flag-soft);margin:0 -16px;padding:0 16px}
+  .algo .req{
+    padding:12px 16px;border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.7;
+  }
+
+  /* ---------- provenance tag ---------- */
+  .src{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--card);border:1px solid var(--rule);border-radius:3px;
+    padding:3px 8px;margin:-4px 0 18px;
+  }
+  .src::before{content:"src";color:var(--faint);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+
+  /* ---------- callout ---------- */
+  .note{
+    margin:26px 0;padding:16px 20px;border:1px solid var(--rule);
+    border-left:3px solid var(--flag);border-radius:0 4px 4px 0;background:var(--card);
+  }
+  .note h4{
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--flag);margin:0 0 8px;
+  }
+  .note p{font-family:var(--sans);font-size:14px;margin:0;color:var(--ink)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:64px;padding-top:28px;border-top:2px solid var(--ink)}
+  footer h2{margin-bottom:18px}
+  .queue{list-style:none;padding:0;margin:0 0 30px}
+  .queue li{
+    display:flex;gap:14px;align-items:baseline;padding:10px 0;
+    border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:14px;
+  }
+  .queue li:last-child{border-bottom:0}
+  .queue .n{
+    font-family:var(--mono);font-size:11px;color:var(--faint);flex:none;width:20px;
+  }
+  .queue .st{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    flex:none;padding:2px 7px;border-radius:3px;
+  }
+  .st.done{background:var(--ok-soft);color:var(--ok)}
+  .st.next{background:var(--accent-soft);color:var(--accent)}
+  .st.hold{background:var(--flag-soft);color:var(--flag)}
+  .open{font-family:var(--sans);font-size:14px;color:var(--muted);max-width:var(--measure)}
+  .open b{color:var(--ink);font-weight:600}
+
+  @media (max-width:620px){
+    body{font-size:16px}
+    .wrap{padding:0 20px 72px}
+    .meta div{border-right:0;padding-right:0;margin-right:22px}
+    .eq{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">
+    <span>IEEE conference paper</span><span class="dot"></span>
+    <span>Section V of XI</span><span class="dot"></span>
+    <span>staged draft</span>
+  </p>
+  <h1>Labels Before Learning</h1>
+  <p class="sub">Dataset forensics and a verified three-class benchmark for construction-site hazard detection. This is the Methodology section, drafted first so it can be corrected before anything else is written on top of it.</p>
+  <dl class="meta">
+    <div><dt>Words</dt><dd>1,150 / ~1,200</dd></div>
+    <div><dt>Structure</dt><dd>PASS</dd></div>
+    <div><dt>Style audit</dt><dd>PASS</dd></div>
+    <div><dt>Compiled</dt><dd>no TeX local</dd></div>
+  </dl>
+</header>
+
+<div class="stage">
+  <p><b>Why you are reading this first.</b> The workflow writes Methodology before Experimental Setup, Results, Introduction, Related Work and the Abstract, in that order. Everything downstream inherits the notation and the claims fixed here, so corrections are cheapest now.</p>
+  <p>Every factual value carries a <span class="m">src</span> tag naming the artifact it came from. Nothing on this page was estimated or filled in to look complete.</p>
+</div>
+
+<!-- ========== A ========== -->
+<section>
+  <div class="sec-head"><span class="sec-num">A</span><h2>Problem formulation</h2></div>
+  <h3>An annotation stores an integer, never a name</h3>
+
+  <p>A YOLO-format annotation stores a bare integer and four box coordinates. It does not store a class name. The mapping from integer to concept lives in a separate configuration file that travels alongside the labels and is trivially replaceable, which means the same annotation file denotes different things depending on which configuration is read with it. That separation is what makes the fault described here possible.</p>
+
+  <p>Let <var>S</var><sub>1</sub> and <var>S</var><sub>2</sub> denote the two source collections, each exported independently in YOLO format and each carrying its own class list numbered from zero. Write <span class="m">𝒞<sub>k</sub></span> for the native identifier set of source <var>k</var> and <span class="m">nm<sub>k</sub>(c)</span> for the concept that source assigns to identifier <var>c</var>. The project's own target schema is <span class="m">𝒯</span> with names <span class="m">nm<sub>𝒯</sub>(t)</span>. Merging the two sources into <span class="m">𝒯</span> requires a remapping function</p>
+
+  <div class="eq">
+    <div class="body"><span class="m">φ<sub>k</sub> : 𝒞<sub>k</sub> → 𝒯,&nbsp;&nbsp;&nbsp;&nbsp;k ∈ {1, 2}</span></div>
+    <div class="tag">(1)</div>
+  </div>
+
+  <p>applied to every annotation line before the sources are combined. The merge is semantically sound when</p>
+
+  <div class="eq">
+    <div class="body"><span class="m">nm<sub>k</sub>(c) = nm<sub>𝒯</sub>(φ<sub>k</sub>(c))&nbsp;&nbsp;&nbsp;&nbsp;∀ k, ∀ c ∈ 𝒞<sub>k</sub></span></div>
+    <div class="tag">(2)</div>
+  </div>
+
+  <p>The merge we inherited applied no remapping at all. It copied label files through unmodified, which is the identity map <span class="m">φ<sub>k</sub>(c) = c</span>, and reduces (2) to the far stronger requirement that both sources already agree with the target schema position by position:</p>
+
+  <div class="eq flagged">
+    <div class="body"><span class="m">nm<sub>k</sub>(c) = nm<sub>𝒯</sub>(c)&nbsp;&nbsp;&nbsp;&nbsp;∀ k, ∀ c</span></div>
+    <div class="tag">(3)</div>
+  </div>
+
+  <p>Condition (3) held for <var>S</var><sub>1</sub> by coincidence, since <code>fire_smoke</code> numbers fire at 0 and smoke at 1, the same positions those concepts occupy in <span class="m">𝒯</span>. It failed for every identifier of <var>S</var><sub>2</sub>. The <code>construction_ppe</code> source numbers Gloves at 0, Helmet at 1, Non-Helmet at 2, Person at 3, Shoes at 4, Vest at 5 and bare-arms at 6, so a box drawn around a pair of work gloves entered the merged set carrying identifier 0 and was read, by every subsequent stage of the pipeline, as fire.</p>
+
+  <div class="src">paper_inputs.md &sect;C &mdash; source schemas</div>
+
+  <figure>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th><th class="mono">ID</th><th>Native class</th>
+            <th>Read by the pipeline as</th><th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>fire_smoke</td><td class="mono">0</td><td>fire</td><td>fire</td><td class="verdict good">correct, by coincidence</td></tr>
+          <tr><td>fire_smoke</td><td class="mono">1</td><td>smoke</td><td>smoke</td><td class="verdict good">correct, by coincidence</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">0</td><td>Gloves</td><td>fire</td><td class="verdict bad">unrelated concept</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">1</td><td>Helmet</td><td>smoke</td><td class="verdict bad">unrelated concept</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">2</td><td>Non-Helmet</td><td>zone_intrusion</td><td class="verdict bad">unrelated concept</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">3</td><td>Person</td><td>person_fall</td><td class="verdict bad">unrelated concept</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">4</td><td>Shoes</td><td>no_helmet</td><td class="verdict bad">unrelated concept</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">5</td><td>Vest</td><td>no_vest</td><td class="verdict bad">inverted meaning</td></tr>
+          <tr><td>construction_ppe</td><td class="mono">6</td><td>bare-arms</td><td>no_gloves</td><td class="verdict bad">unrelated concept</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption><b>Every identifier of the PPE source landed on a concept it does not depict.</b> Row 5 is the sharpest case: boxes drawn around a worker <i>wearing</i> a vest were read as <code>no_vest</code>, so the class learned the exact inverse of its name. The two correct rows are correct only because both schemas happen to number fire and smoke identically. Derived by applying the identity map to the two verified schemas.</figcaption>
+  </figure>
+</section>
+
+<!-- ========== B ========== -->
+<section>
+  <div class="sec-head"><span class="sec-num">B</span><h2>Audit architecture</h2></div>
+  <h3>Two tests that fail independently</h3>
+
+  <p>Nothing inside a training run can detect this. The loss decreases, the checkpoint saves, and the validation metrics look ordinary for whichever identifiers happen to align. We therefore treat the audit as a stage that sits before training and reads the sources directly, never the merged artifact alone. A check that inspects only the merged output is structurally incapable of finding the fault, because the merged output is internally consistent; it is consistent about the wrong thing.</p>
+
+  <p>The audit runs two tests that fail independently. The first compares each merged annotation file against its counterpart in the untouched source, byte for byte. Under a correct merge with a non-identity <span class="m">φ<sub>k</sub></span>, the integer in column one changes, so the files must differ. Identical files are direct evidence that no remapping ran. The second test needs no access to the merged files at all. Under the identity map, every source contributes its boxes at its own native index, so the merged count at target identifier <var>t</var> satisfies</p>
+
+  <div class="eq">
+    <div class="body"><span class="m">N<sub>M</sub>(t) = Σ<sub>k</sub> N<sub>k</sub>(t)</span></div>
+    <div class="tag">(4)</div>
+  </div>
+
+  <p>summed over the sources that define an identifier <var>t</var> at all. Exact agreement with (4), to the last box, is a signature that no remapping intervened. Two tests drawing on different evidence, one from file contents and one from counts, rule out the possibility that a single scripting mistake produced a misleading result.</p>
+</section>
+
+<!-- ========== C ========== -->
+<section>
+  <div class="sec-head"><span class="sec-num">C</span><h2>Constructing the benchmark</h2></div>
+  <h3>Keep only what one source can vouch for</h3>
+
+  <p>Recovering the original eight classes would mean deciding what an unremapped identifier was supposed to mean, and the repository does not contain the information that decision needs. We take the narrower path instead. Define the provenance-clean subset <span class="m">𝒫 ⊆ 𝒯</span> as those target classes for which exactly one source supplies boxes and the concept that source names is unambiguous.</p>
+
+  <p>Three classes satisfy this. Fire and smoke come from <var>S</var><sub>1</sub> at identifiers 0 and 1; <code>no_helmet</code> comes from <var>S</var><sub>2</sub> at identifier 2, where the source names the concept Non-Helmet. The remaining five original targets have no single unambiguous source anywhere in the repository, so we drop them rather than assign a plausible name to a class whose meaning we cannot confirm. Dropping them costs class coverage. Keeping them would have cost the benchmark its validity.</p>
+
+  <figure>
+    <div class="algo">
+      <div class="hd">Algorithm 1 &nbsp;&middot;&nbsp; Building SafeWatch-Clean from verified sources</div>
+      <div class="req">
+        <b>Require:</b> sources <span class="m">S<sub>1</sub>, S<sub>2</sub></span>; target schema <span class="m">𝒯</span>; remaps <span class="m">φ<sub>1</sub>, φ<sub>2</sub></span><br>
+        <b>Ensure:</b> benchmark <span class="m">D</span> with every label traced to one source
+      </div>
+      <ol>
+        <li><span class="m">D ← ∅</span></li>
+        <li><span class="m">𝒫 ← ProvenanceClean(S<sub>1</sub>, S<sub>2</sub>, 𝒯)</span></li>
+        <li><span class="kw">for all</span> sources <span class="m">S<sub>k</sub></span> and annotation files <span class="m">f ∈ S<sub>k</sub></span> <span class="kw">do</span></li>
+        <li>&nbsp;&nbsp;<span class="m">L ← ∅</span></li>
+        <li>&nbsp;&nbsp;<span class="kw">for all</span> lines <span class="m">(c, x, y, w, h) ∈ f</span> <span class="kw">do</span></li>
+        <li class="hi">&nbsp;&nbsp;&nbsp;&nbsp;<span class="m">t ← φ<sub>k</sub>(c)</span> &nbsp;&nbsp;<span class="cm">&#9666; the step the faulty merge omitted</span></li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="m">t ∈ 𝒫</span> <span class="kw">then</span> <span class="m">L ← L ∪ {(t, x, y, w, h)}</span></li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">end if</span></li>
+        <li>&nbsp;&nbsp;<span class="kw">end for</span></li>
+        <li>&nbsp;&nbsp;<span class="kw">if</span> <span class="m">L ≠ ∅</span> <span class="kw">or</span> <span class="m">f</span> is a declared background <span class="kw">then</span></li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;<span class="m">Emit(D, Image(f), L)</span></li>
+        <li>&nbsp;&nbsp;<span class="kw">end if</span></li>
+        <li><span class="kw">end for</span></li>
+        <li><span class="kw">for all</span> <span class="m">(img, L) ∈ D</span> <span class="kw">do</span></li>
+        <li>&nbsp;&nbsp;<span class="kw">assert</span> <span class="m">Image(img)</span> exists and decodes</li>
+        <li>&nbsp;&nbsp;<span class="kw">assert</span> every <span class="m">(t,x,y,w,h) ∈ L</span> has <span class="m">t ∈ 𝒫</span></li>
+        <li>&nbsp;&nbsp;<span class="kw">assert</span> <span class="m">0 ≤ x, y, w, h ≤ 1</span></li>
+        <li><span class="kw">end for</span></li>
+        <li><span class="kw">return</span> <span class="m">D</span> partitioned into train, validation and test</li>
+      </ol>
+    </div>
+    <figcaption><b>Line 6 is the entire correction.</b> The assertions on lines 15 to 18 run over the emitted benchmark rather than over the script's own bookkeeping, which is what lets the split sizes be reported as verified counts instead of as whatever the construction script believed it had produced.</figcaption>
+  </figure>
+
+  <p>The resulting benchmark holds 20,450 training images, 1,357 validation images and 752 test images.</p>
+  <div class="src">verifiedResults.js &mdash; DATASET_INFO.images</div>
+</section>
+
+<!-- ========== D ========== -->
+<section>
+  <div class="sec-head"><span class="sec-num">D</span><h2>Scope of the guarantee</h2></div>
+  <h3>What the verification does <i>not</i> establish</h3>
+
+  <p>The audit establishes that the inherited merge applied no remapping, and it establishes this from the sources rather than from any downstream metric. It does not establish that the two source collections are themselves correctly annotated. We checked provenance, meaning that each surviving box came from a source that names its own classes unambiguously and was carried across under an explicit map. We did not re-annotate any image or verify that a box a source calls Non-Helmet contains a person without a helmet. A source-level annotation error would pass every test in this section untouched.</p>
+
+  <p>The scope limit matters for reading the results. A model trained on SafeWatch-Clean inherits whatever error rate the two sources carry. What it no longer inherits is the identifier collision, which is a different and larger fault, because a collision assigns boxes to a concept unrelated to what they depict.</p>
+</section>
+
+<!-- ========== E ========== -->
+<section>
+  <div class="sec-head"><span class="sec-num">E</span><h2>Per-class disparity</h2></div>
+  <h3>Smoke carries a fifth of fire's training signal</h3>
+
+  <p>The three surviving classes are unequally represented and unequally detectable. Fire supplies 9,923 training boxes, <code>no_helmet</code> 3,586, and smoke 1,947, so smoke carries roughly one fifth of fire's training signal.</p>
+  <div class="src">verifiedResults.js &mdash; DATASET_INFO.boxes.train</div>
+
+  <p>We report every metric per class alongside the aggregate for this reason. A single mean over three classes of such different support would let the strongest class carry the weakest, and the aggregate would then describe a system that detects smoke far better than it does.</p>
+
+  <p>We apply no class-weighted loss, no resampling and no smoke-specific augmentation in the run reported here. The training configuration treats all three classes identically. This is a limitation rather than a design choice we defend, and the results section reports the per-class gap it leaves standing.</p>
+  <div class="src">args.yaml &mdash; box 7.5 / cls 0.5 / dfl 1.5, no class weighting</div>
+
+  <div class="note">
+    <h4>Open decision for you</h4>
+    <p>This subsection replaced the template's &ldquo;fairness objective&rdquo;, which assumed a federated setting with per-hospital clients. SafeWatch has no clients, so a cross-client fairness metric would have been invented. Per-class disparity is the nearest thing the project actually measures. Say the word if you would rather cut the subsection entirely than reframe it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="sec-head"><span class="sec-num">&rarr;</span><h2>Writing queue</h2></div>
+  <ul class="queue">
+    <li><span class="n">V</span><span class="st done">drafted</span><span>Methodology &mdash; this page</span></li>
+    <li><span class="n">VI</span><span class="st next">next</span><span>Experimental Setup &mdash; splits, baselines, metrics, hyperparameter table</span></li>
+    <li><span class="n">VII</span><span class="st hold">blocked</span><span>Results &mdash; test numbers lack a machine-readable artifact</span></li>
+    <li><span class="n">VIII</span><span class="st next">queued</span><span>Limitations &mdash; eight recorded, none softened</span></li>
+    <li><span class="n">III</span><span class="st next">queued</span><span>Introduction and Related Work &mdash; written late, on purpose</span></li>
+    <li><span class="n">I</span><span class="st next">queued</span><span>Abstract &mdash; written last of all</span></li>
+  </ul>
+
+  <p class="open"><b>Still yours to supply.</b> Venue and page limit, author list and affiliations, the Roboflow licence terms for both source collections, and the exact training GPU &mdash; <code>verifiedResults.js</code> says Tesla T4 in a comment but <code>args.yaml</code> records only <code>device: '0'</code>, so it is not proven. The bibliography holds six verified references against the fifteen to twenty the format expects; the thinnest area is prior work on dataset auditing and label noise, which is where this paper's contribution actually sits.</p>
+</footer>
+
+</div>

@@ -1,0 +1,51 @@
+.modelhero { padding: 22px; background: linear-gradient(160deg, var(--panel) 0%, var(--panel-2) 100%); }
+.modelhero__badge {
+  display: inline-flex;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid rgba(59,130,246,0.3);
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.modelhero__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.herostat__label { font-size: 10.5px; color: var(--text-faint); font-weight: 600; margin-bottom: 6px; }
+.herostat__value { font-size: 16px; font-weight: 700; color: var(--text); font-family: var(--font-mono); }
+
+.metricrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+.metricbox { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 14px; }
+.metricbox__label { font-size: 10.5px; color: var(--text-faint); font-weight: 600; margin-bottom: 6px; }
+.metricbox__value { font-size: 20px; font-weight: 700; color: var(--text); }
+
+.speedrow {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12.5px; color: var(--text-soft);
+  padding-top: 14px; border-top: 1px solid var(--border);
+}
+.dot-sep { color: var(--text-faint); }
+
+.table-wrap { overflow-x: auto; }
+.mtable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mtable thead th {
+  text-align: left; padding: 10px 14px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-faint); border-bottom: 1px solid var(--border);
+}
+.mtable tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text-soft); }
+.mtable__cls { color: var(--text); font-weight: 600; text-transform: capitalize; }
+.tbd-cell { color: var(--warning); font-weight: 600; }
+
+.callout {
+  margin-top: 16px;
+  background: var(--warning-soft);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-left: 3px solid var(--warning);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.modelintel__note { font-size: 12.5px; color: var(--text-faint); line-height: 1.6; margin-bottom: 16px; }

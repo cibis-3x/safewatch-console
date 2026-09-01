@@ -1,0 +1,20 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 48px 24px;
+  color: var(--text-faint);
+}
+.state__icon { width: 26px; height: 26px; color: var(--text-faint); margin-bottom: 4px; }
+.state__title { font-size: 13.5px; font-weight: 600; color: var(--text-soft); }
+.state__hint { font-size: 12px; color: var(--text-faint); max-width: 320px; }
+.state--error .state__icon { color: var(--warning); }
+.state__retry { margin-top: 8px; }
+.state__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--text-faint);
+  margin-bottom: 4px;
+}

@@ -1,0 +1,38 @@
+.dsethero { padding: 22px; }
+.dsethero__badge {
+  display: inline-flex;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--safe); background: var(--safe-soft);
+  border: 1px solid rgba(34,197,94,0.3);
+  padding: 5px 10px; border-radius: 999px;
+  margin-bottom: 12px;
+}
+.dsethero__name { font-size: 19px; margin-bottom: 10px; }
+.dsethero__desc { font-size: 12.5px; color: var(--text-soft); line-height: 1.7; max-width: 720px; margin-bottom: 16px; }
+.dsethero__desc code { font-family: var(--font-mono); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+.dsethero__classes { display: flex; gap: 8px; }
+.classchip {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 5px 10px; border-radius: 6px;
+  border: 1px solid; color: var(--text);
+  background: var(--panel-2);
+}
+
+.dsetchart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.dsetchart__title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+.dsetbar { margin-bottom: 12px; }
+.dsetbar__top { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 5px; color: var(--text-soft); text-transform: capitalize; }
+.dsetbar__track { height: 7px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.dsetbar__fill { height: 100%; border-radius: 4px; }
+
+.dsetnote {
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+.dsetnote code { font-family: var(--font-mono); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; color: var(--text-soft); }
+
+@media (max-width: 900px) {
+  .dsetchart { grid-template-columns: 1fr; }
+}

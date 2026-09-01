@@ -1,0 +1,240 @@
+%% =====================================================================
+%% SafeWatch -- IEEE conference paper
+%% STAGED DRAFT. Written per paper_inputs.md, which is the ONLY permitted
+%% source of factual content. Every number below carries a %% SRC: comment
+%% naming the paper_inputs.md block it came from.
+%%
+%% STATUS: Section on Methodology drafted first, per the agreed workflow.
+%% Experimental Setup, Results, Introduction, Related Work, and the Abstract
+%% are written afterwards, in that order, once this section is corrected.
+%% =====================================================================
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+
+\begin{document}
+
+\title{Labels Before Learning: Dataset Forensics and a Verified\\
+Three-Class Benchmark for Construction-Site Hazard Detection}
+%% SRC: paper_inputs.md A -- working title
+
+\author{\IEEEauthorblockN{[[NEEDS INPUT: author list]]}
+\IEEEauthorblockA{[[NEEDS INPUT: affiliations, corresponding e-mail]]}}
+%% SRC: paper_inputs.md A -- authors not recoverable from repository artifacts
+
+\maketitle
+
+%% =====================================================================
+%% ABSTRACT, INDEX TERMS, INTRODUCTION, RELATED WORK -- written last
+%% =====================================================================
+
+%% =====================================================================
+\section{Methodology}
+%% =====================================================================
+
+\subsection{Problem formulation}
+
+A YOLO-format annotation stores a bare integer and four box coordinates. It does
+not store a class name. The mapping from integer to concept lives in a separate
+configuration file that travels alongside the labels and is trivially replaceable,
+which means the same annotation file denotes different things depending on which
+configuration is read with it. That separation is what makes the fault described
+here possible.
+
+Let $S_1$ and $S_2$ denote the two source collections, each exported independently
+in YOLO format and each carrying its own class list numbered from zero. Write
+$\mathcal{C}_k = \{0,\dots,n_k-1\}$ for the native identifier set of source $k$ and
+$\mathrm{nm}_k(c)$ for the concept that source assigns to identifier $c$. The
+project's own target schema is $\mathcal{T} = \{0,\dots,m-1\}$ with names
+$\mathrm{nm}_{\mathcal{T}}(t)$. Merging the two sources into $\mathcal{T}$ requires a
+remapping function
+\begin{equation}
+\phi_k : \mathcal{C}_k \rightarrow \mathcal{T}, \qquad k \in \{1,2\},
+\end{equation}
+applied to every annotation line before the sources are combined. The merge is
+semantically sound when
+\begin{equation}
+\mathrm{nm}_k(c) \;=\; \mathrm{nm}_{\mathcal{T}}\!\left(\phi_k(c)\right)
+\qquad \forall\, k, \; \forall\, c \in \mathcal{C}_k .
+\label{eq:soundness}
+\end{equation}
+
+The merge we inherited applied no remapping at all. It copied label files through
+unmodified, which is the identity map $\phi_k(c) = c$, and reduces
+(\ref{eq:soundness}) to the far stronger requirement that both sources already agree
+with the target schema position by position:
+\begin{equation}
+\mathrm{nm}_k(c) \;=\; \mathrm{nm}_{\mathcal{T}}(c) \qquad \forall\, k,\; \forall\, c .
+\label{eq:identity}
+\end{equation}
+Table~\ref{tab:notation} collects the notation. Condition (\ref{eq:identity}) held
+for $S_1$ by coincidence, since \texttt{fire\_smoke} numbers fire at $0$ and smoke at
+$1$, the same positions those concepts occupy in $\mathcal{T}$. It failed for every
+identifier of $S_2$. The \texttt{construction\_ppe} source numbers Gloves at $0$,
+Helmet at $1$, Non-Helmet at $2$, Person at $3$, Shoes at $4$, Vest at $5$ and
+bare-arms at $6$, so a box drawn around a pair of work gloves entered the merged set
+carrying identifier $0$ and was read, by every subsequent stage of the pipeline, as
+fire.
+%% SRC: paper_inputs.md C -- source schemas
+
+\begin{table}[t]
+\caption{Notation used throughout the audit and the benchmark construction. The
+separation between an annotation's integer and its name is the whole mechanism of
+the fault: only $\phi_k$ carries meaning across the merge, and the inherited merge
+omitted it.}
+\label{tab:notation}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$S_k$ & source collection $k$, exported in YOLO format \\
+$\mathcal{C}_k$ & native identifier set of $S_k$, numbered from $0$ \\
+$\mathrm{nm}_k(c)$ & concept $S_k$ assigns to identifier $c$ \\
+$\mathcal{T}$ & target class schema of the merged dataset \\
+$\phi_k$ & remapping $\mathcal{C}_k \rightarrow \mathcal{T}$ \\
+$N_k(c)$ & box count in $S_k$ at identifier $c$ \\
+$N_M(t)$ & box count in the merged set at target identifier $t$ \\
+$\mathcal{P}$ & provenance-clean subset of $\mathcal{T}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Audit architecture}
+
+Nothing inside a training run can detect this. The loss decreases, the checkpoint
+saves, and the validation metrics look ordinary for whichever identifiers happen to
+align. We therefore treat the audit as a stage that sits before training and reads
+the sources directly, never the merged artifact alone. A check that inspects only
+the merged output is structurally incapable of finding the fault, because the merged
+output is internally consistent; it is consistent about the wrong thing.
+
+The audit runs two tests that fail independently. The first compares each merged
+annotation file against its counterpart in the untouched source, byte for byte. Under
+a correct merge with a non-identity $\phi_k$, the integer in column one changes, so
+the files must differ. Identical files are direct evidence that no remapping ran.
+The second test needs no access to the merged files at all. Under the identity map,
+every source contributes its boxes at its own native index, so the merged count at
+target identifier $t$ satisfies
+\begin{equation}
+N_M(t) \;=\; \sum_{k} N_k(t),
+\label{eq:arith}
+\end{equation}
+summed over the sources that define an identifier $t$ at all. Exact agreement with
+(\ref{eq:arith}), to the last box, is a signature that no remapping intervened.
+Two tests drawing on different evidence, one from file contents and one from counts,
+rule out the possibility that a single scripting mistake produced a misleading result.
+
+\subsection{Constructing a provenance-restricted benchmark}
+
+Recovering the original eight classes would mean deciding what an unremapped
+identifier was supposed to mean, and the repository does not contain the information
+that decision needs. We take the narrower path instead. Define the
+provenance-clean subset $\mathcal{P} \subseteq \mathcal{T}$ as those target classes
+for which exactly one source supplies boxes and the concept that source names is
+unambiguous:
+\begin{equation}
+\mathcal{P} = \left\{\, t \in \mathcal{T} \;\middle|\;
+\exists!\, k,\, c \;\text{s.t.}\; \phi_k(c) = t \;\wedge\;
+\mathrm{nm}_k(c) \equiv \mathrm{nm}_{\mathcal{T}}(t) \,\right\}.
+\end{equation}
+Three classes satisfy this. Fire and smoke come from $S_1$ at identifiers $0$ and
+$1$; no\_helmet comes from $S_2$ at identifier $2$, where the source names the
+concept Non-Helmet. The remaining five original targets have no single unambiguous
+source anywhere in the repository, so we drop them rather than assign a plausible
+name to a class whose meaning we cannot confirm. Dropping them costs class coverage.
+Keeping them would have cost the benchmark its validity.
+
+Algorithm~\ref{alg:clean} states the construction. The explicit remap on line~6 is
+the step the inherited merge omitted.
+
+\begin{algorithm}[t]
+\caption{Building SafeWatch-Clean from verified sources}
+\label{alg:clean}
+\begin{algorithmic}[1]
+\Require sources $S_1, S_2$; target schema $\mathcal{T}$; remaps $\phi_1, \phi_2$
+\Ensure benchmark $D$ with every label traced to one source
+\State $D \gets \emptyset$
+\State $\mathcal{P} \gets \textsc{ProvenanceClean}(S_1, S_2, \mathcal{T})$
+\ForAll{sources $S_k$ and annotation files $f \in S_k$}
+  \State $L \gets \emptyset$
+  \ForAll{lines $(c, x, y, w, h) \in f$}
+    \State $t \gets \phi_k(c)$ \Comment{explicit remap; omitted by the faulty merge}
+    \If{$t \in \mathcal{P}$}
+      \State $L \gets L \cup \{(t, x, y, w, h)\}$
+    \EndIf
+  \EndFor
+  \If{$L \neq \emptyset$ \textbf{or} $f$ is a declared background}
+    \State \textsc{Emit}$(D, \textsc{Image}(f), L)$
+  \EndIf
+\EndFor
+\ForAll{$(\mathrm{img}, L) \in D$}
+  \State \textbf{assert} $\textsc{Image}(\mathrm{img})$ exists and decodes
+  \State \textbf{assert} every $(t,x,y,w,h) \in L$ has $t \in \mathcal{P}$
+  \State \textbf{assert} $0 \le x,y,w,h \le 1$
+\EndFor
+\State \Return $D$ partitioned into train, validation and test
+\end{algorithmic}
+\end{algorithm}
+
+The assertions on lines~15 to~18 run over the emitted benchmark rather than over the
+script's own bookkeeping. We re-read every image-label pair after writing it, which
+is what lets us report the split sizes as verified counts instead of as whatever the
+construction script believed it had produced. The resulting benchmark holds 20{,}450
+training images, 1{,}357 validation images and 752 test images.
+%% SRC: paper_inputs.md C -- split sizes, verifiedResults.js
+
+\subsection{What the verification does and does not establish}
+
+The audit establishes that the inherited merge applied no remapping, and it
+establishes this from the sources rather than from any downstream metric. It does
+not establish that the two source collections are themselves correctly annotated. We
+checked provenance, meaning that each surviving box came from a source that names its
+own classes unambiguously and was carried across under an explicit map. We did not
+re-annotate any image or verify that a box a source calls Non-Helmet contains a
+person without a helmet. A source-level annotation error would pass every test in
+this section untouched.
+
+The scope limit matters for reading Section~\ref{sec:results}. A model trained on
+SafeWatch-Clean inherits whatever error rate the two sources carry. What it no longer
+inherits is the identifier collision, which is a different and larger fault, because
+a collision assigns boxes to a concept unrelated to what they depict.
+
+\subsection{Treatment of per-class disparity}
+
+The three surviving classes are unequally represented and unequally detectable. Fire
+supplies 9{,}923 training boxes, no\_helmet 3{,}586, and smoke 1{,}947, so smoke
+carries roughly one fifth of fire's training signal.
+%% SRC: paper_inputs.md C -- box counts per split
+We report every metric per class alongside the aggregate for this reason. A single
+mean over three classes of such different support would let the strongest class carry
+the weakest, and the aggregate would then describe a system that detects smoke far
+better than it does.
+
+We apply no class-weighted loss, no resampling and no smoke-specific augmentation in
+the run reported here. The training configuration treats all three classes
+identically.
+%% SRC: paper_inputs.md D -- loss weights box 7.5 / cls 0.5 / dfl 1.5, no class weighting
+This is a limitation rather than a design choice we defend, and Section~\ref{sec:results}
+reports the per-class gap it leaves standing.
+
+%% =====================================================================
+%% EXPERIMENTAL SETUP -- next
+%% RESULTS AND DISCUSSION -- after that
+%% LIMITATIONS, CONCLUSION, ACKNOWLEDGMENT (incl. AI disclosure) -- then
+%% ABSTRACT -- last
+%% =====================================================================
+
+\section{Results}
+\label{sec:results}
+%% placeholder anchor so \ref resolves while the draft is staged
+
+\end{document}

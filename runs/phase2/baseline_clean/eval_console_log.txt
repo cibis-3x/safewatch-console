@@ -1,0 +1,108 @@
+WARNING Ultralytics settings updated to the latest schema. Existing values were preserved where possible. 
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\hp\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart#ultralytics-settings.
+Ultralytics 8.4.128  Python-3.10.11 torch-2.13.0+cpu CPU (11th Gen Intel Core i3-1115G4 @ 3.00GHz)
+YOLOv9s summary (fused): 197 layers, 7,170,184 parameters, 0 gradients, 26.7 GFLOPs
+[34m[1mval: [0mFast image access  (ping: 0.10.1 ms, read: 80.425.0 MB/s, size: 33.9 KB)
+[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 169 images, 123 backgrounds, 0 corrupt: 12% ━─────────── 169/1357 503.0it/s 0.1s<2.4s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 335 images, 249 backgrounds, 0 corrupt: 24% ━━╸───────── 335/1357 846.7it/s 0.2s<1.2s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 484 images, 253 backgrounds, 0 corrupt: 35% ━━━━──────── 484/1357 1.0Kit/s 0.3s<0.8s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 602 images, 253 backgrounds, 0 corrupt: 44% ━━━━━─────── 602/1357 1.1Kit/s 0.4s<0.7s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 758 images, 253 backgrounds, 0 corrupt: 55% ━━━━━━╸───── 758/1357 1.2Kit/s 0.5s<0.5s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 914 images, 253 backgrounds, 0 corrupt: 67% ━━━━━━━━──── 914/1357 1.3Kit/s 0.6s<0.3s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 1037 images, 253 backgrounds, 0 corrupt: 76% ━━━━━━━━━─── 1037/1357 1.3Kit/s 0.7s<0.2s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 1165 images, 253 backgrounds, 0 corrupt: 85% ━━━━━━━━━━── 1165/1357 1.3Kit/s 0.8s<0.2s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 1306 images, 253 backgrounds, 0 corrupt: 96% ━━━━━━━━━━━╸ 1306/1357 1.3Kit/s 0.9s<0.0s[K[34m[1mval: [0mScanning C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val... 1357 images, 253 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 1357/1357 1.4Kit/s 0.9s
+[34m[1mval: [0mNew cache created: C:\Users\hp\OneDrive\Desktop\safewatchori\datasets\safewatch_clean\labels\val.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 1% ──────────── 1/85 33.1s/it 9.9s<46:17[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 2% ──────────── 2/85 16.7s/it 17.6s<23:04[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 3% ──────────── 3/85 12.3s/it 25.2s<16:45[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 4% ╸─────────── 4/85 10.3s/it 32.8s<13:55[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 5% ╸─────────── 5/85 9.4s/it 40.4s<12:28[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 7% ╸─────────── 6/85 8.7s/it 47.9s<11:27[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 8% ╸─────────── 7/85 8.3s/it 55.3s<10:45[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 9% ━─────────── 8/85 8.0s/it 1:03<10:16[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 10% ━─────────── 9/85 7.8s/it 1:10<9:54[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 11% ━─────────── 10/85 7.7s/it 1:18<9:41[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 12% ━╸────────── 11/85 7.6s/it 1:25<9:26[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 14% ━╸────────── 12/85 7.6s/it 1:33<9:17[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 15% ━╸────────── 13/85 7.7s/it 1:41<9:13[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 16% ━╸────────── 14/85 7.8s/it 1:49<9:17[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 17% ━━────────── 15/85 7.8s/it 1:57<9:05[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 18% ━━────────── 16/85 7.8s/it 2:04<8:56[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 17/85 7.7s/it 2:12<8:44[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 21% ━━╸───────── 18/85 7.7s/it 2:20<8:39[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 22% ━━╸───────── 19/85 7.9s/it 2:28<8:39[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 23% ━━╸───────── 20/85 7.9s/it 2:36<8:33[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 24% ━━╸───────── 21/85 8.0s/it 2:44<8:29[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 22/85 8.3s/it 2:53<8:45[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 27% ━━━───────── 23/85 8.1s/it 3:01<8:21[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 28% ━━━───────── 24/85 8.0s/it 3:08<8:05[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 29% ━━━╸──────── 25/85 7.8s/it 3:16<7:50[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 30% ━━━╸──────── 26/85 7.8s/it 3:24<7:41[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 31% ━━━╸──────── 27/85 7.7s/it 3:31<7:28[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 32% ━━━╸──────── 28/85 7.7s/it 3:39<7:19[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 34% ━━━━──────── 29/85 7.7s/it 3:47<7:11[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 35% ━━━━──────── 30/85 7.7s/it 3:54<7:03[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 36% ━━━━──────── 31/85 7.7s/it 4:02<6:55[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 37% ━━━━╸─────── 32/85 7.7s/it 4:10<6:47[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 38% ━━━━╸─────── 33/85 7.7s/it 4:17<6:38[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 34/85 7.6s/it 4:25<6:28[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 41% ━━━━╸─────── 35/85 7.6s/it 4:32<6:18[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 42% ━━━━━─────── 36/85 7.5s/it 4:40<6:09[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 43% ━━━━━─────── 37/85 7.6s/it 4:47<6:03[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 44% ━━━━━─────── 38/85 7.6s/it 4:55<5:56[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 45% ━━━━━╸────── 39/85 7.7s/it 5:03<5:52[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 47% ━━━━━╸────── 40/85 7.7s/it 5:11<5:48[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 48% ━━━━━╸────── 41/85 7.7s/it 5:18<5:37[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 49% ━━━━━╸────── 42/85 7.7s/it 5:26<5:30[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 43/85 8.1s/it 5:35<5:40[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 51% ━━━━━━────── 44/85 8.3s/it 5:44<5:40[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 52% ━━━━━━────── 45/85 8.4s/it 5:53<5:35[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 54% ━━━━━━────── 46/85 8.2s/it 6:00<5:21[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 55% ━━━━━━╸───── 47/85 8.2s/it 6:08<5:10[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 56% ━━━━━━╸───── 48/85 8.1s/it 6:16<4:59[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 57% ━━━━━━╸───── 49/85 8.1s/it 6:24<4:51[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 58% ━━━━━━━───── 50/85 8.1s/it 6:32<4:43[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 51/85 8.1s/it 6:40<4:34[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 61% ━━━━━━━───── 52/85 8.1s/it 6:49<4:28[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 62% ━━━━━━━───── 53/85 8.1s/it 6:57<4:20[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 63% ━━━━━━━╸──── 54/85 8.1s/it 7:05<4:12[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 64% ━━━━━━━╸──── 55/85 8.1s/it 7:13<4:03[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 65% ━━━━━━━╸──── 56/85 8.1s/it 7:21<3:55[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 67% ━━━━━━━━──── 57/85 8.1s/it 7:29<3:47[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 68% ━━━━━━━━──── 58/85 8.1s/it 7:38<3:39[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 69% ━━━━━━━━──── 59/85 9.0s/it 7:49<3:54[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 70% ━━━━━━━━──── 60/85 10.1s/it 8:04<4:14[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 71% ━━━━━━━━╸─── 61/85 10.9s/it 8:17<4:23[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 72% ━━━━━━━━╸─── 62/85 11.5s/it 8:30<4:25[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 74% ━━━━━━━━╸─── 63/85 12.0s/it 8:44<4:23[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 64/85 12.3s/it 8:57<4:18[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 76% ━━━━━━━━━─── 65/85 12.5s/it 9:10<4:10[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 77% ━━━━━━━━━─── 66/85 12.7s/it 9:23<4:01[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 78% ━━━━━━━━━─── 67/85 13.2s/it 9:37<3:57[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 68/85 13.5s/it 9:51<3:49[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 81% ━━━━━━━━━╸── 69/85 13.6s/it 10:05<3:37[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 82% ━━━━━━━━━╸── 70/85 13.4s/it 10:18<3:21[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 71/85 13.2s/it 10:31<3:04[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 84% ━━━━━━━━━━── 72/85 13.1s/it 10:44<2:50[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 85% ━━━━━━━━━━── 73/85 13.1s/it 10:57<2:37[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 87% ━━━━━━━━━━── 74/85 12.9s/it 11:10<2:22[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 88% ━━━━━━━━━━╸─ 75/85 12.9s/it 11:23<2:09[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 89% ━━━━━━━━━━╸─ 76/85 13.1s/it 11:36<1:58[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 90% ━━━━━━━━━━╸─ 77/85 13.2s/it 11:50<1:46[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 91% ━━━━━━━━━━━─ 78/85 13.2s/it 12:03<1:32[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 92% ━━━━━━━━━━━─ 79/85 13.3s/it 12:16<1:20[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 94% ━━━━━━━━━━━─ 80/85 12.2s/it 12:27<1:01[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 95% ━━━━━━━━━━━─ 81/85 11.2s/it 12:36<45.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 96% ━━━━━━━━━━━╸ 82/85 10.5s/it 12:45<31.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 97% ━━━━━━━━━━━╸ 83/85 10.3s/it 12:55<20.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 98% ━━━━━━━━━━━╸ 84/85 10.2s/it 13:05<10.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 85/85 9.3s/it 13:13
+                   all       1357       1273      0.397      0.382      0.347       0.13
+                  fire        943       1021      0.786      0.807       0.74      0.301
+                 smoke         94         97      0.404       0.34        0.3     0.0898
+        zone_intrusion         87        155          0          0          0          0
+Speed: 3.1ms preprocess, 562.9ms inference, 0.0ms loss, 1.1ms postprocess per image
+Saving C:\Users\hp\OneDrive\Desktop\safewatch\runs\detect\runs\phase2\baseline_clean\predictions.json...
+Results saved to [1mC:\Users\hp\OneDrive\Desktop\safewatch\runs\detect\runs\phase2\baseline_clean[0m
+
+=== SUMMARY ===
+{
+  "checkpoint": "runs/safewatch/train/weights/best.pt",
+  "data_yaml": "datasets/safewatch_clean/data.yaml",
+  "device": "cpu",
+  "imgsz": 640,
+  "batch": 16,
+  "overall": {
+    "mAP50": 0.3465622739434364,
+    "mAP50-95": 0.1302772338785003,
+    "precision_mean": 0.3967605680482172,
+    "recall_mean": 0.38241936515309094,
+    "f1_mean": 0.3894579875348239
+  },
+  "per_class": {
+    "fire": {
+      "class_id_in_data_yaml": 0,
+      "precision": 0.7863055480300201,
+      "recall": 0.8070519098922625,
+      "f1": 0.7965436641263591,
+      "mAP50": 0.7396268048445244,
+      "mAP50-95": 0.3010644099669849
+    },
+    "smoke": {
+      "class_id_in_data_yaml": 1,
+      "precision": 0.40397615611463156,
+      "recall": 0.3402061855670103,
+      "f1": 0.369358903723885,
+      "mAP50": 0.3000600169857849,
+      "mAP50-95": 0.08976729166851596
+    },
+    "zone_intrusion": {
+      "class_id_in_data_yaml": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "person_fall": {
+      "class_id_in_data_yaml": 3,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_helmet": {
+      "class_id_in_data_yaml": 4,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_vest": {
+      "class_id_in_data_yaml": 5,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_gloves": {
+      "class_id_in_data_yaml": 6,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    },
+    "no_goggles": {
+      "class_id_in_data_yaml": 7,
+      "note": "no ground-truth instances of this class in the val split -- metrics not computable"
+    }
+  },
+  "speed_ms_per_image": {
+    "preprocess": 3.114791672812686,
+    "inference": 562.917602652912,
+    "loss": 0.0003997052348737966,
+    "postprocess": 1.0596156226974571
+  },
+  "model_names_full_8class": {
+    "0": "fire",
+    "1": "smoke",
+    "2": "zone_intrusion",
+    "3": "person_fall",
+    "4": "no_helmet",
+    "5": "no_vest",
+    "6": "no_gloves",
+    "7": "no_goggles"
+  },
+  "data_yaml_names": {
+    "0": "fire",
+    "1": "smoke",
+    "2": "zone_intrusion",
+    "3": "person_fall",
+    "4": "no_helmet",
+    "5": "no_vest",
+    "6": "no_gloves",
+    "7": "no_goggles"
+  },
+  "known_caveat": "model.names id 2 = 'zone_intrusion' (the checkpoint's own trained head), but data.yaml id 2 = 'no_helmet'. ids 0 (fire) and 1 (smoke) are correctly aligned between the checkpoint and this data.yaml; id 2 is NOT -- any 'no_helmet' result below is scoring the checkpoint's zone_intrusion output head against no_helmet ground truth and should be treated as invalid, not as a real no_helmet score."
+}
+
+Saved structured summary to: C:\Users\hp\OneDrive\Desktop\safewatch\runs\detect\runs\phase2\baseline_clean\metrics_summary.json
+Save dir: C:\Users\hp\OneDrive\Desktop\safewatch\runs\detect\runs\phase2\baseline_clean

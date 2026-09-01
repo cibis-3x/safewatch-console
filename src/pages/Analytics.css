@@ -1,0 +1,20 @@
+.rangepicker { display: flex; gap: 6px; }
+.chartpanel { padding: 18px; }
+
+.timeseries {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 160px;
+  padding-top: 10px;
+}
+.timeseries__col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 6px; }
+.timeseries__bar { width: 100%; max-width: 22px; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; transition: height 0.3s ease; }
+.timeseries__label { font-size: 9px; color: var(--text-faint); writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+
+.hbars { display: flex; flex-direction: column; gap: 12px; }
+.hbar__top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.hbar__label { color: var(--text-soft); text-transform: capitalize; }
+.hbar__value { color: var(--text); font-weight: 700; }
+.hbar__track { height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.hbar__fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }

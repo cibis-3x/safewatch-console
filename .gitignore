@@ -1,22 +1,8 @@
-# Python
-venv/
-__pycache__/
-*.pyc
-
-# Model weights and archives -- never commit
-*.pt
-*.zip
-
-# Training image corpus (89,906 files) -- kept out of git deliberately
+# Training image corpus (3.0 GB / 135,026 files) -- pushed separately, see README
 datasets/
 
-# Scratch inference output
-runs/detect/
+# Python virtualenv -- unreadable on this machine (OneDrive cloud placeholders)
+venv/
 
-# Media
-*.mp4
-
-# Node / build
-node_modules/
-dist/
+# Git internals only
 .vite/

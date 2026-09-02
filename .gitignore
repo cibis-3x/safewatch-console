@@ -1,8 +1,4 @@
-# Training image corpus (3.0 GB / 135,026 files) -- pushed separately, see README
-datasets/
-
 # Python virtualenv -- unreadable on this machine (OneDrive cloud placeholders)
 venv/
 
-# Git internals only
 .vite/
